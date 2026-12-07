@@ -1,0 +1,11 @@
+{
+  "name": "baqtek",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Egyptian mobile plan comparator: usage in, cheapest covering plan out",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "deploy": "bash scripts/deploy.sh"
+  }
+}
