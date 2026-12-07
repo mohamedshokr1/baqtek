@@ -335,7 +335,7 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoratio
   .c-gb, .c-min, .c-type { display: none; }
   .c-link { grid-area: link; text-align: start; font-size: 13px; }
   .c-link a { color: var(--ink-2); }
-  .seg { width: 100%; }
-  .seg button { flex: 1 1 auto; padding-inline: 8px; font-size: 13px; }
+  .seg { width: 100%; flex-wrap: nowrap; }
+  .seg button { flex: 1 1 0; min-width: 0; padding-inline: 4px; font-size: 12.5px; text-align: center; white-space: nowrap; }
   .big .cur, .big .per { align-self: flex-end; padding-bottom: 8px; }
 }
