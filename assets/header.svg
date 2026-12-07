@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="1000" height="200" role="img" aria-label="Baqtek - باقتك">
+  <title>Baqtek - باقتك</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#14283f"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2e9ef7" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#2e9ef7" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#7bd0ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2e9ef7"/>
+      <stop offset="0.5" stop-color="#7bd0ff"/>
+      <stop offset="1" stop-color="#2e9ef7"/>
+    </linearGradient>
+    <clipPath id="slide">
+      <rect x="0" y="0" width="1000" height="200"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="200" rx="20" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1000" height="200" rx="20" fill="none" stroke="#1e3350" stroke-width="2"/>
+
+  <!-- soft glow behind the wordmark -->
+  <ellipse cx="330" cy="96" rx="260" ry="70" fill="url(#glow)" opacity="0.12">
+    <animate attributeName="opacity" values="0.06;0.16;0.06" dur="6s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <g clip-path="url(#slide)">
+    <!-- wordmark slides in from the right -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" from="240 0" to="0 0" dur="1.1s" begin="0.1s" fill="freeze" calcMode="spline" keySplines="0.2 0.9 0.2 1" keyTimes="0;1"/>
+      <g opacity="0">
+        <animate attributeName="opacity" from="0" to="1" dur="0.5s" begin="0.1s" fill="freeze"/>
+        <text x="70" y="102" font-family="'Segoe UI',system-ui,-apple-system,sans-serif" font-size="62" font-weight="700" fill="#ffffff" letter-spacing="-1">Baqtek</text>
+      </g>
+    </g>
+
+    <!-- caret that types in then keeps blinking -->
+    <rect x="286" y="58" width="5" height="50" rx="2.5" fill="#7bd0ff" opacity="0">
+      <animate attributeName="opacity" values="0;1" dur="0.25s" begin="0.9s" fill="freeze"/>
+      <animate attributeName="opacity" values="1;1;0;0;1" dur="1.1s" begin="1.3s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 0" dur="1s" begin="0s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Arabic name, fades up under the wordmark -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="0.9s" begin="1s" fill="freeze"/>
+    <animateTransform attributeName="transform" type="translate" from="0 10" to="0 0" dur="0.9s" begin="1s" fill="freeze"/>
+    <text x="70" y="146" font-family="'Segoe UI','Noto Kufi Arabic',Tahoma,sans-serif" font-size="30" font-weight="600" fill="#7bd0ff">باقتك</text>
+    <text x="182" y="146" font-family="'Segoe UI',system-ui,sans-serif" font-size="19" fill="#93a4bd">mobile plans, matched to your usage</text>
+  </g>
+
+  <!-- right side: the four carriers, one dot each -->
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="1.4s" fill="freeze"/>
+    <circle cx="782" cy="86" r="7" fill="#e60000"/>
+    <circle cx="812" cy="86" r="7" fill="#ff7900"/>
+    <circle cx="842" cy="86" r="7" fill="#7ac043"/>
+    <circle cx="872" cy="86" r="7" fill="#8e44ad"/>
+    <text x="930" y="93" text-anchor="end" font-family="'Segoe UI',system-ui,sans-serif" font-size="15" fill="#93a4bd">Vodafone · Orange · e&amp; · WE</text>
+  </g>
+
+  <!-- thin bar that breathes at the end -->
+  <rect x="70" y="166" width="860" height="3" rx="1.5" fill="url(#bar)" opacity="0.25">
+    <animate attributeName="opacity" values="0.18;0.55;0.18" dur="4.5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
