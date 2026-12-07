@@ -1,84 +1,79 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1220" />
-<title>باقتك — أرخص باقة موبايل على مقاسك</title>
-<meta name="description" content="قول كام جيجا وكام دقيقة وكام تقدر تدفع، ونقولك أرخص باقة من فودافون وأورنج واتصالات ووي." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b1220'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%232e9ef7' font-family='sans-serif' font-weight='700'>ب</text></svg>" />
+<title>باقتك — أرخص باقة موبايل على مقاس استهلاكك</title>
+<meta name="description" content="قول كام جيجا وكام دقيقة بتصرف في الشهر، ونطلعلك أرخص باقة من فودافون وأورنج واتصالات ووي." />
+<meta name="theme-color" content="#faf8f3" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314140f'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23faf8f3' font-family='sans-serif'%3E%D8%A8%3C/text%3E%3C/svg%3E" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('baqtek.theme');
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
-    <span class="mark" aria-hidden="true">ب</span>
-    <div>
-      <h1>باقتك</h1>
-      <p>أرخص باقة على مقاس استهلاكك</p>
-    </div>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/">باقتك</a>
+    <nav class="nav">
+      <a href="/" aria-current="page">احسب</a>
+      <a href="/plans.html">كل الباقات</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="الوضع الليلي">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg>
+    </button>
   </div>
-  <nav class="tabs">
-    <a href="/" class="on">احسب باقتك</a>
-    <a href="/plans.html">كل الباقات</a>
-  </nav>
 </header>
 
-<main>
+<main class="wrap">
   <section class="hero">
-    <h2>بتصرف كام جيجا وكام دقيقة؟</h2>
-    <p>قولنا استهلاكك الحقيقي في الشهر، وإحنا نقارن باقات فودافون وأورنج واتصالات ووي ونطلعلك أرخص واحدة بتغطيك.</p>
+    <h1>كام جيجا وكام دقيقة بتصرف في الشهر؟</h1>
+    <p>أرخص باقة من فودافون وأورنج واتصالات ووي تغطي استهلاكك.</p>
   </section>
 
-  <form class="calc" id="calc" autocomplete="off">
+  <form class="need" id="need" autocomplete="off">
     <div class="field">
-      <label for="gb">الجيجا في الشهر</label>
-      <div class="input-wrap">
-        <input id="gb" name="gb" type="number" inputmode="decimal" min="0" step="0.5" value="10" />
-        <span class="unit">جيجا</span>
-      </div>
+      <label for="gb">جيجا في الشهر</label>
+      <input id="gb" name="gb" type="number" inputmode="decimal" min="0" step="0.5" value="10" />
     </div>
-
     <div class="field">
-      <label for="min">الدقايق في الشهر</label>
-      <div class="input-wrap">
-        <input id="min" name="min" type="number" inputmode="numeric" min="0" step="10" value="300" />
-        <span class="unit">دقيقة</span>
-      </div>
+      <label for="min">دقايق في الشهر</label>
+      <input id="min" name="min" type="number" inputmode="numeric" min="0" step="10" value="300" />
     </div>
-
     <div class="field">
-      <label for="budget">أقصى مبلغ تقدر تدفعه في الشهر</label>
-      <div class="input-wrap">
-        <input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="10" value="200" />
-        <span class="unit">جنيه</span>
-      </div>
+      <label for="budget">أقصى مبلغ في الشهر، جنيه</label>
+      <input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="10" value="200" />
     </div>
-
-    <div class="presets" id="presets">
-      <button type="button" data-gb="2" data-min="100" data-budget="80">استهلاك قليل</button>
-      <button type="button" data-gb="10" data-min="300" data-budget="200">متوسط</button>
-      <button type="button" data-gb="40" data-min="1500" data-budget="700">عالي</button>
-    </div>
-
-    <button class="primary" type="submit">طلعلي الباقات</button>
   </form>
 
-  <section id="results" aria-live="polite"></section>
+  <div class="actions">
+    <div class="presets" id="presets">
+      <button type="button" data-gb="2" data-min="100" data-budget="80">قليل</button>
+      <button type="button" data-gb="10" data-min="300" data-budget="200">متوسط</button>
+      <button type="button" data-gb="40" data-min="1500" data-budget="700">كتير</button>
+    </div>
+    <button class="cta" type="submit" form="need">احسب</button>
+  </div>
 
-  <footer class="foot">
-    <p>
-      الأسعار متأخرة. آخر تحديث للبيانات: <b id="updated">—</b>.
-      كل باقة في الصفحة دي متقرية من صفحة الشركة نفسها، واللينك تحت كل باقة بيوديك للمصدر.
-      الأسعار والبطاقات بتتغير من غير إعلان، فأكّد السعر النهائي على صفحة الشركة قبل ما تشترك.
-    </p>
-    <p>
-      الباقات اللي بالنقاط (فليكس وميكس) مش بتفصل جيجا عن دقايق: الوحدة بتتحول ميجا أو دقيقة،
-      وحسابنا بيفترض إن كل دقيقة لأي شبكة تانية بتاخد 5 وحدات — وده أوحش حالة.
-    </p>
-  </footer>
+  <section id="out" class="out" aria-live="polite"></section>
 </main>
+
+<footer class="wrap foot">
+  <p>الأسعار متأخرة، وآخر تحديث للبيانات <b id="updated">—</b>. كل باقة هنا متقرية من صفحة الشركة نفسها، واللينك تحت كل باقة بيوديك للمصدر. أكّد السعر النهائي على صفحة الشركة قبل ما تشترك.</p>
+  <p>الباقات اللي بالنقاط (فليكس وميكس) مش بتفصل جيجا عن دقايق: الوحدة بتتحول ميجا أو دقيقة، وحسابنا بيفترض إن كل دقيقة لأي شبكة تانية بتاخد 5 وحدات، وده أوحش حالة.</p>
+</footer>
 
 <script src="/data.js"></script>
 <script src="/app.js"></script>

@@ -1,240 +1,174 @@
 (function () {
   var data = window.BAQTEK_DATA;
-  var CARRIERS = data.carriers;
+  var C = data.carriers;
   var PLANS = data.plans;
-
   var nf = new Intl.NumberFormat('en-US');
+  var out = document.getElementById('out');
+  var form = document.getElementById('need');
+  var gbEl = document.getElementById('gb');
+  var minEl = document.getElementById('min');
+  var budgetEl = document.getElementById('budget');
 
-  function num(n) {
-    var r = Math.round(n * 100) / 100;
-    return nf.format(r);
+  function n(v) { return nf.format(Math.round(v * 100) / 100); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function gbOf(p) {
+    var v = p.units ? (p.units * (p.dataMBPerUnit || 1)) / 1024 : p.dataGB;
+    return Math.round(v * 10) / 10;
   }
-
-  function gbLabel(v) {
-    return (Math.round(v * 10) / 10).toString();
+  function minOf(p) { return p.units ? p.units / (p.unitsPerMinute || 1) : p.minutes; }
+  function unitsFor(p, need) {
+    return need.gb * 1024 * (p.dataMBPerUnit || 1) + need.min * (p.unitsPerMinute || 1);
   }
-
-  function capacityUnits(p) {
-    return p.units || null;
-  }
-
-  function unitsNeeded(p, need) {
-    var perMB = p.dataMBPerUnit || 1;
-    var perMin = p.unitsPerMinute || 1;
-    return need.gb * 1024 * perMB + need.min * perMin;
-  }
-
   function fits(p, need) {
     if (!need.gb && !need.min) return true;
-    if (p.units) return unitsNeeded(p, need) <= p.units;
-    return p.dataGB >= need.gb && p.minutes >= need.min;
+    if (p.units) return unitsFor(p, need) <= p.units;
+    return (p.dataGB || 0) >= need.gb && (p.minutes || 0) >= need.min;
   }
-
-  function ratio(p, need) {
+  function cover(p, need) {
     if (!need.gb && !need.min) return 1;
-    if (p.units) return Math.min(1, p.units / unitsNeeded(p, need));
+    if (p.units) return Math.min(1, p.units / unitsFor(p, need));
     var parts = [];
-    if (need.gb > 0) parts.push(Math.min(1, p.dataGB / need.gb));
-    if (need.min > 0) parts.push(Math.min(1, p.minutes / need.min));
-    return Math.min.apply(null, parts);
+    if (need.gb > 0) parts.push(Math.min(1, (p.dataGB || 0) / need.gb));
+    if (need.min > 0) parts.push(Math.min(1, (p.minutes || 0) / need.min));
+    return parts.length ? Math.min.apply(null, parts) : 1;
+  }
+  function byPrice(a, b) { return a.price - b.price; }
+  function dot(p) { return '<span class="dot" style="background:' + C[p.carrier].color + '"></span>'; }
+  function fmtDate(iso) {
+    var m = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+    var p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    return parseInt(p[2], 10) + ' ' + m[parseInt(p[1], 10) - 1] + ' ' + p[0];
   }
 
-  function quotaChips(p) {
-    var out = [];
-    if (p.units) {
-      var gbEq = (p.units * (p.dataMBPerUnit || 1)) / 1024;
-      out.push(num(p.units) + ' ' + p.unitLabel);
-      out.push('≈ ' + gbLabel(gbEq) + ' جيجا لوحدها');
-      return out;
-    }
-    out.push(num(p.dataGB) + ' جيجا');
-    out.push(num(p.minutes) + ' دقيقة');
-    return out;
+  function facts(p) {
+    var approx = p.units ? '≈ ' : '';
+    var h = '<span><b class="num">' + approx + n(gbOf(p)) + '</b> جيجا</span>';
+    h += '<span><b class="num">' + approx + n(Math.round(minOf(p))) + '</b> دقيقة</span>';
+    return h;
   }
 
-  function typeLabel(t) {
-    return { prepaid: ' prepaid', control: 'control', postpaid: 'postpaid' }[t] || t;
-  }
-
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-
-  function carrierLine(p) {
-    var wrap = el('div', 'carrier');
-    var dot = el('span', 'dot');
-    dot.style.background = CARRIERS[p.carrier].color;
-    wrap.appendChild(dot);
-    wrap.appendChild(el('span', null, CARRIERS[p.carrier].name + ' · ' + p.family));
-    return wrap;
-  }
-
-  function card(p, opts) {
-    opts = opts || {};
-    var c = el('article', 'card' + (opts.best ? ' best' : ''));
-    if (opts.best) c.appendChild(el('span', 'badge', 'الأرخص'));
-
-    c.appendChild(carrierLine(p));
-    c.appendChild(el('h3', null, p.name));
-
-    var price = el('div', 'price', num(p.price));
-    price.appendChild(el('small', null, 'جنيه في الشهر'));
-    c.appendChild(price);
-
-    var ul = el('ul', 'quota');
-    quotaChips(p).forEach(function (q) {
-      ul.appendChild(el('li', null, q));
-    });
-    c.appendChild(ul);
-
-    if (opts.why) c.appendChild(el('p', 'why')).appendChild(document.createTextNode(opts.why));
-
-    if (p.priceNote) c.appendChild(el('p', 'note', 'السعر ' + p.priceNote));
-
-    var a = el('a', 'official', 'صفحة الباقة على ' + CARRIERS[p.carrier].name + ' ↗');
-    a.href = p.source;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    c.appendChild(a);
-
-    return c;
-  }
-
-  function summaryText(best, list, need) {
-    if (!best) return '';
-    var parts = [];
-    parts.push('أرخص باقة بتغطي ' + gbLabel(need.gb) + ' جيجا و' + num(need.min) + ' دقيقة: ');
-    return parts.join('');
+  function row(p, note) {
+    return '<li>' + dot(p) +
+      '<span class="who"><b>' + esc(C[p.carrier].name) + ' · ' + esc(p.name) + '</b>' +
+      '<small>' + esc(p.family) + ' · ' + n(gbOf(p)) + ' جيجا · ' + n(Math.round(minOf(p))) + ' دقيقة</small></span>' +
+      '<span class="price"><b>' + n(p.price) + '</b><small>' + note + '</small></span></li>';
   }
 
   function render() {
-    var gb = parseFloat(document.getElementById('gb').value) || 0;
-    var mins = parseInt(document.getElementById('min').value, 10) || 0;
-    var budget = parseInt(document.getElementById('budget').value, 10) || 0;
-    var need = { gb: gb, min: mins, budget: budget };
+    var need = {
+      gb: Math.max(0, parseFloat(gbEl.value) || 0),
+      min: Math.max(0, parseInt(minEl.value, 10) || 0),
+      budget: Math.max(0, parseInt(budgetEl.value, 10) || 0)
+    };
+    try { localStorage.setItem('baqtek.need', JSON.stringify(need)); } catch (e) {}
 
-    try {
-      localStorage.setItem('baqtek.need', JSON.stringify(need));
-    } catch (e) {}
-
-    var results = document.getElementById('results');
-    results.innerHTML = '';
-
-    var covering = PLANS.filter(function (p) { return fits(p, need); })
-      .sort(function (a, b) { return a.price - b.price; });
-
-    // cheapest covering plan per carrier, cheapest first
-    var perCarrier = {};
-    covering.forEach(function (p) {
-      if (!perCarrier[p.carrier]) perCarrier[p.carrier] = p;
-    });
-    var list = Object.keys(perCarrier).map(function (k) { return perCarrier[k]; })
-      .sort(function (a, b) { return a.price - b.price; });
-    var missing = Object.keys(CARRIERS).filter(function (k) { return !perCarrier[k]; });
+    var covering = PLANS.filter(function (p) { return fits(p, need); }).sort(byPrice);
+    var html = '';
 
     if (!covering.length) {
-      // nothing covers the usage: show the closest thing per carrier
       var closest = {};
       PLANS.forEach(function (p) {
-        var r = ratio(p, need);
-        if (!closest[p.carrier] || r > ratio(closest[p.carrier], need)) closest[p.carrier] = p;
+        if (!closest[p.carrier] || cover(p, need) > cover(closest[p.carrier], need)) closest[p.carrier] = p;
       });
-      var closestList = Object.keys(closest).map(function (k) { return closest[k]; })
-        .sort(function (a, b) { return ratio(b, need) - ratio(a, need); });
+      var list = Object.keys(closest).map(function (k) { return closest[k]; })
+        .sort(function (a, b) { return cover(b, need) - cover(a, need); });
 
-      var box = el('div', 'empty');
-      box.appendChild(el('h4', null, 'مفيش باقة من الأربعة بتغطي استهلاكك'));
-      box.appendChild(el('p', null, 'أقرب حاجة لكل شركة، وكل واحدة مكتوب جنبها قد إيه من احتياجك بتغطيه. لو محتاج أكتر من كده، الباقات دي بتحتاج باقات إنترنت إضافية فوقها.'));
-      results.appendChild(box);
-
-      var wrap0 = el('div', 'cards');
-      closestList.forEach(function (p) {
-        var pct = Math.round(ratio(p, need) * 100);
-        wrap0.appendChild(card(p, {
-          why: 'بتغطي حوالي ' + pct + '% من اللي طلبته. الفرق بتكمله من رصيدك أو بباقة إنترنت زيادة.',
-        }));
+      html += '<section class="result stack">';
+      html += '<p class="eyebrow">طلبك أكبر من أكبر باقة عند الأربعة</p>';
+      html += '<h2 class="emptyhead">مفيش باقة بتغطي <span class="num">' + n(need.gb) + '</span> جيجا و<span class="num">' + n(need.min) + '</span> دقيقة</h2>';
+      html += '<p class="count">أقرب حاجة عند كل شركة تحت. النسبة اللي جنبها هي قد إيه من طلبك بتغطيه، واللي ناقص بتكمله من رصيدك أو بباقة إنترنت زيادة.</p>';
+      html += '<div class="others"><ul>';
+      list.forEach(function (p) {
+        var pct = Math.round(cover(p, need) * 100);
+        html += '<li>' + dot(p) +
+          '<span class="who"><b>' + esc(C[p.carrier].name) + ' · ' + esc(p.name) + '</b>' +
+          '<small>' + n(p.price) + ' جنيه · ' + n(gbOf(p)) + ' جيجا · ' + n(Math.round(minOf(p))) + ' دقيقة</small></span>' +
+          '<span class="cov"><span class="covbar"><i style="width:' + pct + '%"></i></span><small>' + pct + '%</small></span></li>';
       });
-      results.appendChild(wrap0);
+      html += '</ul></div></section>';
+      out.innerHTML = html;
       return;
     }
 
-    var best = list[0];
-    var bestOver = budget > 0 && best.price > budget;
+    var perCarrier = {};
+    covering.forEach(function (p) { if (!perCarrier[p.carrier]) perCarrier[p.carrier] = p; });
+    var best = Object.keys(perCarrier).map(function (k) { return perCarrier[k]; }).sort(byPrice);
+    var top = best[0];
+    var runner = best[1];
+    var missing = Object.keys(C).filter(function (k) { return !perCarrier[k]; });
 
-    var summary = el('p', 'summary');
-    summary.appendChild(document.createTextNode(
-      'أرخص باقة بتغطي ' + gbLabel(need.gb) + ' جيجا و' + num(need.min) + ' دقيقة: '
-    ));
-    summary.appendChild(el('b', null, num(best.price) + ' جنيه'));
-    summary.appendChild(document.createTextNode(' من ' + CARRIERS[best.carrier].name + '.'));
-    results.appendChild(summary);
+    var lead = '';
+    lead += '<p class="eyebrow">أرخص باقة بتغطي احتياجك</p>';
+    lead += '<p class="big"><span class="num">' + n(top.price) + '</span><span class="cur">جنيه</span><span class="per">في الشهر</span></p>';
+    lead += '<p class="planline">' + dot(top) + esc(top.name) + ' <span class="sub">· ' + esc(C[top.carrier].name) + '</span></p>';
+    lead += '<p class="facts">' + facts(top) + '</p>';
+    if (runner) {
+      lead += '<p class="save">أرخص من أقرب منافس بـ <b class="num">' + n(Math.round(runner.price - top.price)) + '</b> جنيه</p>';
+    }
+    lead += '<a class="src" href="' + esc(top.source) + '" target="_blank" rel="noopener">صفحة الباقة على ' + esc(C[top.carrier].name) + ' ↗</a>';
 
+    var side = '';
+    if (best.length > 1) {
+      side += '<div class="others"><p class="eyebrow">باقي الشركات</p><ul>';
+      best.slice(1).forEach(function (p) {
+        side += row(p, '+' + n(Math.round(p.price - top.price)) + ' جنيه');
+      });
+      side += '</ul></div>';
+    }
+
+    var tail = '';
+    if (need.budget > 0 && top.price > need.budget) {
+      tail += '<div class="note warn"><h2>أغلى من ميزانيتك</h2><p>أرخص حاجة بتغطي استهلاكك بـ <strong>' + n(top.price) + ' جنيه</strong>، يعني <strong>' + n(Math.round(top.price - need.budget)) + ' جنيه</strong> فوق اللي حددته.</p></div>';
+    }
     if (missing.length) {
-      var missNames = missing.map(function (k) { return CARRIERS[k].name; }).join(' و');
-      results.appendChild(el('p', 'note',
-        'مفيش باقة عند ' + missNames + ' بتغطي الاستهلاك ده، فهي مش ظاهرة تحت.'));
+      tail += '<p class="count">' + esc(missing.map(function (k) { return C[k].name; }).join(' و')) + ' مفيهاش باقة بتغطي الرقم ده.</p>';
     }
+    tail += '<p class="count">الأسعار من صفحات الشركات بتاريخ ' + esc(fmtDate(data.updated)) + '، والباقات الشهرية بتتجدد لوحدها.</p>';
 
-    if (bestOver) {
-      var w = el('div', 'empty');
-      w.appendChild(el('h4', null, 'ميزانيتك (' + num(budget) + ' جنيه) أقل من أرخص باقة بتغطيك'));
-      w.appendChild(el('p', null, 'أرخص حاجة بتغطي استهلاكك هي ' + best.name + ' بـ ' + num(best.price) +
-        ' جنيه، يعني فرق ' + num(Math.round(best.price - budget)) + ' جنيه عن اللي حددته.'));
-      results.appendChild(w);
-    }
-
-    var wrap = el('div', 'cards');
-    list.forEach(function (p, i) {
-      var why;
-      if (i === 0) {
-        why = 'أرخص واحدة في الأربعة اللي بتغطي احتياجك';
-        if (list[1]) why += '، وبتوفرلك ' + num(Math.round(list[1].price - p.price)) + ' جنيه عن أقرب منافس';
-        why += '.';
-      } else {
-        why = 'أرخص باقة عند ' + CARRIERS[p.carrier].name + ' بتغطي احتياجك، أغلى من الأرخص بـ ' +
-          num(Math.round(p.price - list[0].price)) + ' جنيه.';
-      }
-      if (budget > 0) {
-        why += p.price <= budget
-          ? ' جوّه ميزانيتك بـ ' + num(Math.round(budget - p.price)) + ' جنيه.'
-          : ' أغلى من ميزانيتك بـ ' + num(Math.round(p.price - budget)) + ' جنيه.';
-      }
-
-      wrap.appendChild(card(p, { best: i === 0, why: why }));
-    });
-    results.appendChild(wrap);
-
-    var foot = el('p', 'note', 'الأسعار من صفحات الشركات بتاريخ ' + data.updated + '. الباقات الشهرية بتتجدد لوحدها، وبعضها بيحتاج ضريبة زيادة فوق السعر المكتوب.');
-    results.appendChild(foot);
+    out.innerHTML = '<section class="result"><div class="lead">' + lead + '</div>' + side + tail + '</section>';
   }
 
-  document.getElementById('calc').addEventListener('submit', function (e) {
+  function debounce(fn, ms) {
+    var t;
+    return function () { clearTimeout(t); t = setTimeout(fn, ms); };
+  }
+
+  var update = debounce(render, 140);
+  form.addEventListener('input', update);
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
     render();
+    if (window.matchMedia('(max-width: 719px)').matches) out.scrollIntoView({ block: 'start' });
   });
-
   document.getElementById('presets').addEventListener('click', function (e) {
-    var btn = e.target.closest('button');
-    if (!btn) return;
-    document.getElementById('gb').value = btn.dataset.gb;
-    document.getElementById('min').value = btn.dataset.min;
-    document.getElementById('budget').value = btn.dataset.budget;
+    var b = e.target.closest('button');
+    if (!b) return;
+    gbEl.value = b.dataset.gb;
+    minEl.value = b.dataset.min;
+    budgetEl.value = b.dataset.budget;
     render();
   });
-
-  document.getElementById('updated').textContent = data.updated;
 
   try {
     var saved = JSON.parse(localStorage.getItem('baqtek.need') || 'null');
-    if (saved) {
-      document.getElementById('gb').value = saved.gb;
-      document.getElementById('min').value = saved.min;
-      document.getElementById('budget').value = saved.budget;
-    }
+    if (saved) { gbEl.value = saved.gb; minEl.value = saved.min; budgetEl.value = saved.budget; }
   } catch (e) {}
+
+  document.getElementById('updated').textContent = fmtDate(data.updated);
+
+  var themeBtn = document.getElementById('theme');
+  function syncTheme() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'الوضع النهاري' : 'الوضع الليلي');
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('baqtek.theme', next); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
 
   render();
 })();

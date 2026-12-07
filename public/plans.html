@@ -1,59 +1,68 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1220" />
 <title>كل الباقات — باقتك</title>
 <meta name="description" content="جدول بكل باقات الموبايل في مصر من فودافون وأورنج واتصالات ووي، بالسعر والجيجا والدقايق، مع لينك كل باقة على موقع الشركة." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b1220'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%232e9ef7' font-family='sans-serif' font-weight='700'>ب</text></svg>" />
+<meta name="theme-color" content="#faf8f3" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314140f'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23faf8f3' font-family='sans-serif'%3E%D8%A8%3C/text%3E%3C/svg%3E" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('baqtek.theme');
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
-    <span class="mark" aria-hidden="true">ب</span>
-    <div>
-      <h1>باقتك</h1>
-      <p>كل الباقات في مكان واحد</p>
-    </div>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/">باقتك</a>
+    <nav class="nav">
+      <a href="/">احسب</a>
+      <a href="/plans.html" aria-current="page">كل الباقات</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="الوضع الليلي">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/></svg>
+    </button>
   </div>
-  <nav class="tabs">
-    <a href="/">احسب باقتك</a>
-    <a href="/plans.html" class="on">كل الباقات</a>
-  </nav>
 </header>
 
-<main>
-  <section class="hero">
-    <h2>كل الباقات</h2>
-    <p>كل باقة هنا متقرية من صفحة الشركة نفسها. فلتر بالمبلغ أو بالجيجا، واضغط على اسم الباقة تروح لصفحتها الرسمية.</p>
+<main class="wrap">
+  <section class="hero hero-sm">
+    <h1>كل الباقات</h1>
+    <p>باقات الموبايل في مصر في مكان واحد، بالسعر والجيجا والدقايق.</p>
   </section>
 
   <section class="filters">
-    <div class="chips" id="carrier-chips">
-      <button type="button" class="chip on" data-carrier="all">الكل</button>
-      <button type="button" class="chip" data-carrier="vodafone">فودافون</button>
-      <button type="button" class="chip" data-carrier="orange">أورنج</button>
-      <button type="button" class="chip" data-carrier="etisalat">اتصالات</button>
-      <button type="button" class="chip" data-carrier="we">وي</button>
+    <div class="seg" id="carrier-seg" role="group" aria-label="الشركة">
+      <button type="button" data-carrier="all" aria-pressed="true">الكل</button>
+      <button type="button" data-carrier="vodafone" aria-pressed="false">فودافون</button>
+      <button type="button" data-carrier="orange" aria-pressed="false">أورنج</button>
+      <button type="button" data-carrier="etisalat" aria-pressed="false">اتصالات</button>
+      <button type="button" data-carrier="we" aria-pressed="false">وي</button>
     </div>
 
-    <div class="row-2">
+    <div class="controls">
       <div>
-        <label for="f-price">أقصى سعر (جنيه)</label>
-        <input id="f-price" type="number" min="0" step="10" placeholder="مثلاً 300" />
+        <label for="f-price">أقصى سعر، جنيه</label>
+        <input id="f-price" type="number" min="0" step="10" placeholder="300" />
       </div>
       <div>
         <label for="f-gb">أقل جيجا</label>
-        <input id="f-gb" type="number" min="0" step="1" placeholder="مثلاً 5" />
+        <input id="f-gb" type="number" min="0" step="1" placeholder="5" />
       </div>
-    </div>
-
-    <div class="row-2">
       <div>
-        <label for="f-type">نوع الباقة</label>
+        <label for="f-type">النوع</label>
         <select id="f-type">
           <option value="all">كل الأنواع</option>
           <option value="prepaid">مدفوعة مقدماً</option>
@@ -74,31 +83,24 @@
 
   <p class="count" id="count"></p>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>الشركة</th>
-          <th>الباقة</th>
-          <th>السعر</th>
-          <th>الجيجا</th>
-          <th>الدقايق</th>
-          <th>النوع</th>
-          <th>الصفحة</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+  <div class="list" role="table" aria-label="الباقات">
+    <div class="head" role="row">
+      <span role="columnheader">الباقة</span>
+      <span role="columnheader">السعر</span>
+      <span role="columnheader">جيجا</span>
+      <span role="columnheader">دقايق</span>
+      <span role="columnheader">النوع</span>
+      <span role="columnheader" aria-label="الصفحة"></span>
+    </div>
+    <div id="rows"></div>
   </div>
 
-  <footer class="foot">
-    <p>
-      آخر تحديث للبيانات: <b id="updated">—</b>. الأسعار متأخرة، فالأرقام دي مش سعر لحظة الاشتراك.
-      الأسعار الشهرية بالجنيه، وبعض الباقات سعرها قبل الضرايب وده مكتوب جنبها.
-      الباقات اللي بالنقاط (فليكس وميكس) مكتوب عدد وحداتها بدل الجيجا، لأن الوحدة بتتحول ميجا أو دقيقة.
-    </p>
-  </footer>
+  <p class="count" id="approx-note"></p>
 </main>
+
+<footer class="wrap foot">
+  <p>آخر تحديث للبيانات <b id="updated">—</b>. الأسعار الشهرية بالجنيه، وبعض الباقات سعرها قبل الضرايب ومكتوب جنبها. الأسعار بتتغير من غير إعلان، فأكّدها على صفحة الشركة.</p>
+</footer>
 
 <script src="/data.js"></script>
 <script src="/plans-page.js"></script>

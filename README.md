@@ -47,6 +47,14 @@ Every plan was read from the carrier's own page on **2026-12-08**. Nothing is es
 
 The date is shown in the interface too. Plans and prices change without notice, so the site tells the visitor the data is a snapshot and to confirm the price on the carrier's page before subscribing.
 
+## Design
+
+The interface was built from references, not from memory. Three real pages were opened in a browser and studied as screenshots before a line of CSS was written: [Wise's compare page](https://wise.com/gb/compare/) for a paper canvas and numbers set very large, [Linear's pricing page](https://linear.app/pricing) for structure carried by 1px rules instead of cards, and [Tamara's Arabic home page](https://www.tamara.co/ar) for Arabic RTL hierarchy. What came out of them is written down in [`design/style.json`](design/style.json) as tokens, type scale, layout rules, component rules, motion rules and copy rules, and `public/styles.css` follows that file.
+
+The short version: ink on warm paper, one accent colour used only for savings and coverage, structure from hairlines instead of shadows and rounded panels, prices and quotas set large with tabular figures, no entrance animations, no gradients. Arabic RTL with logical properties everywhere, numbers kept LTR inside RTL text, mobile first at 390px.
+
+The palette has a light and a dark set behind the same tokens; the toggle in the header remembers the choice and starts from the system preference.
+
 ## Layout
 
 | Path | What it is |
@@ -56,9 +64,10 @@ The date is shown in the interface too. Plans and prices change without notice, 
 | `public/data.js` | The plan dataset, one object per plan, each with its source URL |
 | `public/app.js` | The matching engine and the results rendering |
 | `public/plans-page.js` | Filters and sorting for the table |
+| `design/style.json` | The style the interface follows, extracted from the reference screenshots |
 | `src/worker.js` | The Cloudflare Worker that serves the site |
 | `scripts/build.mjs` | Inlines `public/` into the worker bundle |
-| `assets/header.svg` | The animated header, stored in the repo, no outside service |
+| `assets/header.svg` | The README header image, stored in the repo, no outside service |
 
 ## Run it locally
 
@@ -128,6 +137,14 @@ Unit plans use `units`, `unitLabel`, `dataMBPerUnit` and `unitsPerMinute` instea
 ده أقسى من الفاتورة الحقيقية في الغالب، فباقة الوحدات مش هتبان أحسن من حقيقتها.
 
 الأسعار شهرية بالجنيه. ولو الشركة كاتبة السعر قبل الضريبة، الباقة بتقول كده والسعر بيتعرض زي ما اتنشر.
+
+## التصميم
+
+التصميم اتبني من مراجع حقيقية، مش من الذاكرة. اتفتحت تلات صفحات واتفرجنا عليها سكرين شوت قبل ما يتكتب سطر CSS: صفحة المقارنة بتاعة Wise (ورق فاتح وأرقام كبيرة)، صفحة الأسعار بتاعة Linear (خطوط رفيعة بدل كروت)، والصفحة العربية بتاعة تمارا (ترتيب عربي RTL). اللي طلع منهم مكتوب في `design/style.json`، و`public/styles.css` بيمشي على الملف ده.
+
+باختصار: حبر على ورق، لون واحد بس للفرق والتغطية، الخطوط الرفيعة هي اللي بتفصل، الأسعار كبيرة وبأرقام ثابتة العرض، مفيش حركات ولا تدرجات. عربي RTL، والأرقام LTR جوه النص العربي، والموبايل الأول.
+
+في باليت فاتح وغامق على نفس المتغيرات، والزرار اللي فوق بيفتكر اختيارك وبيبدأ من إعداد النظام.
 
 ## الأرقام جاية منين
 

@@ -1,0 +1,105 @@
+{
+  "name": "Baqtek — ink on paper",
+  "purpose": "Arabic RTL plan comparator. Prices are the subject; the interface is the paper they are printed on.",
+  "method": "Style extracted from real reference screenshots before any code was written (Ghareeb El Sheikh's reference-first method).",
+  "references": [
+    {
+      "url": "https://wise.com/gb/compare/",
+      "taken": "2026-12-08",
+      "borrowed": "One idea per screen, an unbroken paper canvas, one dominant call to action, numerals set very large, no shadows and no gradients."
+    },
+    {
+      "url": "https://linear.app/pricing",
+      "taken": "2026-12-08",
+      "borrowed": "Structure carried by 1px rules instead of cards; small muted labels over big values; monochrome palette with a single accent; generous vertical rhythm."
+    },
+    {
+      "url": "https://www.tamara.co/ar",
+      "taken": "2026-12-08",
+      "borrowed": "Arabic RTL hierarchy: short headline, one supporting line, no ornament; the reading order and the number placement that Arabic readers expect."
+    }
+  ],
+  "palette": {
+    "light": {
+      "paper": "#faf8f3",
+      "paper_2": "#f3f0e8",
+      "ink": "#14140f",
+      "ink_2": "#4b4a42",
+      "muted": "#8b887d",
+      "hair": "#e4e0d4",
+      "hair_2": "#cfcaba",
+      "accent": "#1e5c3b",
+      "warn": "#8a3f12"
+    },
+    "dark": {
+      "paper": "#0c0c0a",
+      "paper_2": "#151513",
+      "ink": "#f4f1e7",
+      "ink_2": "#bcb8aa",
+      "muted": "#8c897c",
+      "hair": "#24231d",
+      "hair_2": "#35342b",
+      "accent": "#8fd9ac",
+      "warn": "#e0a46a"
+    },
+    "rules": [
+      "Neutral warm paper, never blue, never a gradient.",
+      "One accent only, used for savings and coverage, never for buttons.",
+      "Carrier brand colours appear only as an 8px dot.",
+      "No colour is used to decorate a surface."
+    ]
+  },
+  "type": {
+    "family": "IBM Plex Sans Arabic",
+    "weights": [400, 500, 600],
+    "scale": {
+      "hero": "clamp(25px, 5.4vw, 38px) / 1.28 / 600",
+      "answer": "clamp(58px, 15vw, 92px) / 0.95 / 600 / -0.035em",
+      "input": "27px mobile, 32px desktop / 500",
+      "body": "15-16px / 400 / 1.6",
+      "label": "12.5-13px / 400 / muted",
+      "table_price": "16-17px / 600"
+    },
+    "rules": [
+      "Latin digits everywhere, tabular-nums, direction ltr with unicode-bidi isolate.",
+      "No letter-spacing on Arabic.",
+      "Three sizes of emphasis per screen at most: label, body, number."
+    ]
+  },
+  "layout": {
+    "max_width": "1024px",
+    "gutters": "20px mobile, 24px desktop",
+    "grid": "single column on mobile; three equal columns for the usage inputs on desktop",
+    "rhythm": "34-62px between sections on mobile, up to 62px on desktop",
+    "rules": [
+      "No cards, no shadows, no rounded panels around content. Structure comes from 1px rules.",
+      "The result starts with a full-width rule in ink, not a box.",
+      "Rows are separated by hairlines; hover is a paper_2 wash.",
+      "Mobile first: every block is designed at 390px, then widened."
+    ]
+  },
+  "components": {
+    "header": "wordmark text, two text links with the active one in ink, one 34px theme button",
+    "usage_input": "label above, borderless number input, hairline under each field, vertical hairlines between them on desktop",
+    "presets": "three hairline pills, 13px",
+    "primary_action": "solid ink block, paper text, 10px radius, no shadow, no gradient",
+    "answer": "eyebrow label, huge price, plan line with carrier dot, facts row, savings line in accent, source link underlined",
+    "rows": "8px carrier dot, name and family stacked, price right-aligned with a delta underneath",
+    "table": "header row of 12px muted labels, then hairline rows; on mobile each row becomes name/price, one meta line, one link",
+    "theme": "light by default, dark palette behind the same tokens, remembered in localStorage"
+  },
+  "motion": {
+    "allowed": ["140ms input debounce before recalculating"],
+    "forbidden": ["entrance animations", "parallax", "glow", "gradients", "pulsing", "animated backgrounds"]
+  },
+  "rtl": [
+    "dir=rtl on html; every layout uses logical properties (padding-inline, border-inline-start, inset-inline).",
+    "Numbers and prices keep direction ltr inside RTL text.",
+    "Arrows point up-left (↗) for external links, the direction Arabic readers scan outward."
+  ],
+  "copy": [
+    "Egyptian Arabic, short sentences, no marketing adjectives.",
+    "Every line either states a fact or asks for a number.",
+    "No exclamation marks, no emoji, no 'اكتشف' or 'الأفضل في مصر'."
+  ]
+}
