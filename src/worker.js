@@ -19,7 +19,11 @@ export default {
     if (path === '/') path = '/index.html';
     if (path.endsWith('/')) path += 'index.html';
 
-    const asset = ASSETS[path];
+    let asset = ASSETS[path];
+    if (!asset && !path.includes('.')) {
+      path += '/index.html';
+      asset = ASSETS[path];
+    }
 
     if (!asset) {
       return new Response(NOT_FOUND, {

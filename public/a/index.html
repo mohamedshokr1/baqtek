@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باقتك — أرخص باقة على استهلاكك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=IBM+Plex+Sans+Arabic:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/a/styles.css">
+</head>
+<body>
+<header class="mast">
+  <a class="mark" href="/a/">باقتك</a>
+  <span class="rule"></span>
+  <p class="tag">مقارن باقات الموبايل في مصر</p>
+  <nav class="nav"><a href="/a/plans.html">فهرس الباقات</a></nav>
+</header>
+
+<div class="grid">
+  <div class="col-n">
+    <p class="folio">٠١</p>
+    <h1 class="head">أرخص باقة،<br><span class="head-em">محسوبة على</span><br>استهلاكك.</h1>
+    <p class="intro"><span class="cap">ا</span>كتب الجيجا والدقايق اللي بتصرفها فعلاً في الشهر، والورقة دي هتقولك أرخص باقة من الأربع شركات بتغطيها. الأرقام من صفحات الشركات، مش من إعلانات.</p>
+    <form id="need" class="ask" autocomplete="off">
+      <div class="field">
+        <label for="gb">جيجا في الشهر</label>
+        <input id="gb" name="gb" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="min">دقيقة في الشهر</label>
+        <input id="min" name="min" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="budget">أقصى ميزانية بالجنيه</label>
+        <input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="50" placeholder="0">
+      </div>
+      <div class="presets" id="presets">
+        <button type="button" data-gb="3" data-min="100" data-budget="100">قليل</button>
+        <button type="button" data-gb="10" data-min="300" data-budget="200">متوسط</button>
+        <button type="button" data-gb="30" data-min="1200" data-budget="600">كبير</button>
+      </div>
+      <button class="go" type="submit">احسب<span class="go-arrow" aria-hidden="true">←</span></button>
+    </form>
+  </div>
+
+  <div class="col-w">
+    <div id="out" class="out" aria-live="polite"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="foot-top">
+    <span class="foot-name">باقتك</span>
+    <span class="foot-mid">الأسعار محدّثة <b id="updated">—</b> · صفحة ٠١</span>
+    <a class="foot-gh" href="https://github.com/mohamedshokr1" target="_blank" rel="noopener">github.com/mohamedshokr1</a>
+  </div>
+  <p class="foot-copy">© 2026 Mohamed Shokr. All rights reserved.</p>
+</footer>
+
+<script src="/data.js"></script>
+<script src="/a/app.js"></script>
+</body>
+</html>

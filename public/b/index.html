@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باقتك — أرخص باقة على استهلاكك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/b/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/b/">باقتك</a>
+    <span class="brand-bars" aria-hidden="true"><i style="background:#e60000"></i><i style="background:#ff7900"></i><i style="background:#7ac043"></i><i style="background:#8e44ad"></i></span>
+    <nav><a href="/b/" aria-current="page">احسب</a><a href="/b/plans.html">الباقات</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-txt">
+      <h1>الأنسب لاستهلاكك،<br>مش الأغلى في الإعلان.</h1>
+      <p>حدد جيجاك ودقايقك وميزانيتك، وهنطلّع أرخص باقة من فودافون وأورنج واتصالات ووي بتغطيها. الأسعار من صفحات الشركات نفسها.</p>
+    </div>
+    <div class="stats">
+      <div><b>41</b><span>باقة</span></div>
+      <div><b>4</b><span>شركات</span></div>
+      <div><b class="js-updated">—</b><span>آخر تحديث</span></div>
+    </div>
+  </section>
+
+  <form id="need" class="calc" autocomplete="off">
+    <div class="calc-row calc-head">
+      <span>جيجا في الشهر</span><span>دقيقة في الشهر</span><span>أقصى ميزانية</span>
+    </div>
+    <div class="calc-row calc-body">
+      <input id="gb" name="gb" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0" aria-label="جيجا في الشهر">
+      <input id="min" name="min" type="number" inputmode="numeric" min="0" step="10" placeholder="0" aria-label="دقيقة في الشهر">
+      <input id="budget" name="budget" type="number" inputmode="numeric" min="0" step="50" placeholder="0" aria-label="أقصى ميزانية بالجنيه">
+    </div>
+    <div class="calc-foot">
+      <div class="presets" id="presets">
+        <button type="button" data-gb="3" data-min="100" data-budget="100">قليل</button>
+        <button type="button" data-gb="10" data-min="300" data-budget="200">متوسط</button>
+        <button type="button" data-gb="30" data-min="1200" data-budget="600">كبير</button>
+      </div>
+      <button class="go" type="submit">اعرض الأرخص</button>
+    </div>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <span class="foot-name">باقتك</span>
+    <span class="foot-mid">الأسعار محدّثة <b class="js-updated">—</b></span>
+    <a class="foot-gh" href="https://github.com/mohamedshokr1" target="_blank" rel="noopener">github.com/mohamedshokr1</a>
+  </div>
+  <p class="foot-copy">© 2026 Mohamed Shokr. All rights reserved.</p>
+</footer>
+
+<script src="/data.js"></script>
+<script src="/b/app.js"></script>
+</body>
+</html>

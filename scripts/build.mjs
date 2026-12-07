@@ -42,11 +42,7 @@ const buildId = createHash('sha256')
 
 for (const rel of files) {
   if (!rel.endsWith('.html')) continue;
-  raw[rel] = raw[rel]
-    .replace('href="/styles.css"', `href="/styles.css?v=${buildId}"`)
-    .replace('src="/app.js"', `src="/app.js?v=${buildId}"`)
-    .replace('src="/data.js"', `src="/data.js?v=${buildId}"`)
-    .replace('src="/plans-page.js"', `src="/plans-page.js?v=${buildId}"`);
+  raw[rel] = raw[rel].replace(/(href|src)="\/([^"?]+\.(?:css|js))"/g, (m, attr, path) => `${attr}="/${path}?v=${buildId}"`);
 }
 
 const assets = {};
