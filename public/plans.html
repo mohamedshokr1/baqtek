@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1220" />
+<title>كل الباقات — باقتك</title>
+<meta name="description" content="جدول بكل باقات الموبايل في مصر من فودافون وأورنج واتصالات ووي، بالسعر والجيجا والدقايق، مع لينك كل باقة على موقع الشركة." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b1220'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%232e9ef7' font-family='sans-serif' font-weight='700'>ب</text></svg>" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">ب</span>
+    <div>
+      <h1>باقتك</h1>
+      <p>كل الباقات في مكان واحد</p>
+    </div>
+  </div>
+  <nav class="tabs">
+    <a href="/">احسب باقتك</a>
+    <a href="/plans.html" class="on">كل الباقات</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>كل الباقات</h2>
+    <p>كل باقة هنا متقرية من صفحة الشركة نفسها. فلتر بالمبلغ أو بالجيجا، واضغط على اسم الباقة تروح لصفحتها الرسمية.</p>
+  </section>
+
+  <section class="filters">
+    <div class="chips" id="carrier-chips">
+      <button type="button" class="chip on" data-carrier="all">الكل</button>
+      <button type="button" class="chip" data-carrier="vodafone">فودافون</button>
+      <button type="button" class="chip" data-carrier="orange">أورنج</button>
+      <button type="button" class="chip" data-carrier="etisalat">اتصالات</button>
+      <button type="button" class="chip" data-carrier="we">وي</button>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label for="f-price">أقصى سعر (جنيه)</label>
+        <input id="f-price" type="number" min="0" step="10" placeholder="مثلاً 300" />
+      </div>
+      <div>
+        <label for="f-gb">أقل جيجا</label>
+        <input id="f-gb" type="number" min="0" step="1" placeholder="مثلاً 5" />
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label for="f-type">نوع الباقة</label>
+        <select id="f-type">
+          <option value="all">كل الأنواع</option>
+          <option value="prepaid">مدفوعة مقدماً</option>
+          <option value="control">كنترول</option>
+          <option value="postpaid">فاتورة</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-sort">الترتيب</label>
+        <select id="f-sort">
+          <option value="price">الأرخص أولاً</option>
+          <option value="gb">أكبر جيجا أولاً</option>
+          <option value="minutes">أكبر دقايق أولاً</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>الشركة</th>
+          <th>الباقة</th>
+          <th>السعر</th>
+          <th>الجيجا</th>
+          <th>الدقايق</th>
+          <th>النوع</th>
+          <th>الصفحة</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer class="foot">
+    <p>
+      آخر تحديث للبيانات: <b id="updated">—</b>. الأسعار متأخرة، فالأرقام دي مش سعر لحظة الاشتراك.
+      الأسعار الشهرية بالجنيه، وبعض الباقات سعرها قبل الضرايب وده مكتوب جنبها.
+      الباقات اللي بالنقاط (فليكس وميكس) مكتوب عدد وحداتها بدل الجيجا، لأن الوحدة بتتحول ميجا أو دقيقة.
+    </p>
+  </footer>
+</main>
+
+<script src="/data.js"></script>
+<script src="/plans-page.js"></script>
+</body>
+</html>
