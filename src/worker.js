@@ -11,10 +11,23 @@ const NOT_FOUND = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8
 <p style="color:#93a4bd">اللينك غلط أو الصفحة اتشالت.</p>
 <p><a href="/" style="color:#7bd0ff">رجوع للصفحة الرئيسية</a></p></body></html>`;
 
+function notFound() {
+  return new Response(NOT_FOUND, {
+    status: 404,
+    headers: { 'content-type': 'text/html; charset=utf-8' },
+  });
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    let path = decodeURIComponent(url.pathname);
+    // A malformed percent-escape ("/%E0%A4%A") is a bad link, not a server error.
+    let path;
+    try {
+      path = decodeURIComponent(url.pathname);
+    } catch {
+      return notFound();
+    }
 
     if (path === '/') path = '/index.html';
     if (path.endsWith('/')) path += 'index.html';
@@ -25,12 +38,7 @@ export default {
       asset = ASSETS[path];
     }
 
-    if (!asset) {
-      return new Response(NOT_FOUND, {
-        status: 404,
-        headers: { 'content-type': 'text/html; charset=utf-8' },
-      });
-    }
+    if (!asset) return notFound();
 
     const immutable = /\.(css|js|svg|png|ico)$/.test(path);
     return new Response(asset.body, {

@@ -95,7 +95,15 @@
       '<p class="carrier">' + esc(C[top.carrier].name) + ' · ' + esc(top.family) + '</p></div>';
     html += '<div class="fig"><span class="num">' + n(top.price) + '</span></div>';
     html += '<p class="figcap">جنيه في الشهر' +
+      (top.priceNote ? ' · ' + esc(top.priceNote) : '') +
       (runner ? ' — أرخص من أقرب منافس بـ ' + n(Math.round(runner.price - top.price)) + ' جنيه' : '') + '</p>';
+    // Some carriers quote before tax and others with it, so the gap above is not
+    // a like-for-like saving. Say so instead of leaving the number to speak.
+    var preTax = function (p) { return !!p && /قبل/.test(String(p.priceNote || '')); };
+    if (preTax(top) || preTax(runner)) {
+      var preTaxNames = [top, runner].filter(preTax).map(function (p) { return p.name; });
+      html += '<p class="count">سعر ' + esc(preTaxNames.join(' و ')) + ' قبل الضرايب، والباقي شامل، فالفرق اللي فوق تقريبي.</p>';
+    }
     html += '<dl class="facts">' +
       '<div><dt>جيجا</dt><dd>' + approx + n(gbOf(top)) + '</dd></div>' +
       '<div><dt>دقيقة</dt><dd>' + approx + n(Math.round(minOf(top))) + '</dd></div>' +
