@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://baqtek.fkdc60.workers.dev/a"><img src="docs/desktop.png" alt="Baqtek on desktop" width="640"></a>
+  &nbsp;&nbsp;
+  <a href="https://baqtek.fkdc60.workers.dev/a"><img src="docs/mobile.png" alt="Baqtek on mobile" width="188"></a>
+</p>
+
 <div align="center">
   <img src="assets/header.svg" alt="Baqtek - باقتك" width="100%">
 </div>
