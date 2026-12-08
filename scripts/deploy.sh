@@ -19,6 +19,7 @@ curl -sS --fail-with-body -X PUT \
   -F "metadata=@dist/metadata.json;type=application/json" \
   -F "worker.js=@dist/worker.js;type=application/javascript+module;filename=worker.js" \
   -F "assets.js=@dist/assets.js;type=application/javascript+module;filename=assets.js" \
+  -F "fonts.js=@dist/fonts.js;type=application/javascript+module;filename=fonts.js" \
   | head -c 400
 echo
 echo "Deployed: https://baqtek.${CLOUDFLARE_ACCOUNT_SUBDOMAIN:-fkdc60}.workers.dev"

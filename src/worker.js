@@ -1,4 +1,5 @@
 import { ASSETS } from './assets.js';
+import { FONTS } from './fonts.js';
 
 // Baqtek is a static site: the worker only serves the files that build.mjs
 // inlined from public/. No API, no external calls, nothing stored.
@@ -10,6 +11,27 @@ const NOT_FOUND = `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8
 <h1 style="font-size:22px">الصفحة مش موجودة</h1>
 <p style="color:#93a4bd">اللينك غلط أو الصفحة اتشالت.</p>
 <p><a href="/" style="color:#7bd0ff">رجوع للصفحة الرئيسية</a></p></body></html>`;
+
+// Local font files, served from the worker so the page needs no CDN.
+const FONT_BYTES = new Map();
+function fontResponse(name) {
+  const encoded = FONTS[name];
+  if (!encoded) return null;
+  let bytes = FONT_BYTES.get(name);
+  if (!bytes) {
+    const binary = atob(encoded);
+    bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    FONT_BYTES.set(name, bytes);
+  }
+  return new Response(bytes, {
+    headers: {
+      'content-type': 'font/woff2',
+      'cache-control': 'public, max-age=31536000, immutable',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+}
 
 function notFound() {
   return new Response(NOT_FOUND, {
@@ -26,6 +48,12 @@ export default {
     try {
       path = decodeURIComponent(url.pathname);
     } catch {
+      return notFound();
+    }
+
+    if (path.startsWith('/f/')) {
+      const font = fontResponse(path.slice(3));
+      if (font) return font;
       return notFound();
     }
 

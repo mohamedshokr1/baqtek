@@ -4,79 +4,107 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>باقتك — فهرس الباقات</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=IBM+Plex+Sans+Arabic:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/a/styles.css">
+<meta name="description" content="كل باقات فودافون وأورنج واتصالات ووي في جدول واحد، بأسعارها وتفاصيلها، مع فلترة وترتيب.">
+<meta name="theme-color" content="#08090a">
+<link rel="stylesheet" href="/css/fonts.css?v=1">
+<link rel="stylesheet" href="/css/tokens.css?v=1">
+<link rel="stylesheet" href="/css/base.css?v=1">
+<link rel="stylesheet" href="/css/components.css?v=1">
+<link rel="stylesheet" href="/styles.css?v=1">
 </head>
 <body>
-<header class="mast">
-  <a class="mark" href="/a/">باقتك</a>
-  <span class="rule"></span>
-  <p class="tag">مقارن باقات الموبايل في مصر</p>
-  <nav class="nav"><a href="/a/">احسب باقتك</a></nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M6.5 17v-4M12 17V9M17.5 17V5.5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13.5 3.6V8h4.4M9 12h6M9 15.5h4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><path d="M8 3.5h5.2L18.5 9v10.5a1 1 0 0 1-1 1h-9.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><rect x="10" y="12" width="4.5" height="5.5" rx="1"/></symbol>
+</svg>
+
+<header class="hdr">
+  <div class="wrap bar">
+    <a class="lockup" href="/">
+      <span class="mark"><svg viewBox="0 0 24 24"><use href="#i-sim"/></svg></span>
+      <span><span class="wordmark">باقتك</span><span class="tagline">مقارن باقات الموبايل في مصر</span></span>
+    </a>
+    <nav class="nav">
+      <a href="/">احسب باقتك</a>
+      <a class="on" href="/plans.html">فهرس الباقات</a>
+    </nav>
+    <span class="meta-label">EGP · MONTHLY</span>
+  </div>
 </header>
 
-<div class="grid">
-  <div class="col-n">
-    <p class="folio">٠٢</p>
-    <h1 class="head">فهرس<br><span class="head-em">الباقات</span><br>كلها.</h1>
-    <p class="intro">واحد وأربعين باقة من فودافون وأورنج واتصالات ووي، بأسعارها وتفاصيلها زي ما هي على صفحات الشركات. ضيّق بالفلاتر، أو سيبها كلها.</p>
+<main class="wrap">
+  <div class="grid">
+    <div class="col-n">
+      <p class="folio">٠٢</p>
+      <h1 class="head">فهرس<br><span class="head-em">الباقات</span><br>كلها.</h1>
+      <p class="intro">واحد وأربعين باقة من فودافون وأورنج واتصالات ووي، بأسعارها وتفاصيلها زي ما هي على صفحات الشركات. ضيّق بالفلاتر، أو سيبها كلها.</p>
+      <p class="count">الأسعار محدّثة <b id="updated">—</b></p>
 
-    <div class="carriers" id="carrier-seg">
-      <button type="button" data-carrier="all" aria-pressed="true">الكل</button>
-      <button type="button" data-carrier="vodafone" aria-pressed="false">فودافون</button>
-      <button type="button" data-carrier="orange" aria-pressed="false">أورنج</button>
-      <button type="button" data-carrier="etisalat" aria-pressed="false">اتصالات</button>
-      <button type="button" data-carrier="we" aria-pressed="false">وي</button>
+      <div class="carriers" id="carrier-seg">
+        <button type="button" data-carrier="all" aria-pressed="true">الكل</button>
+        <button type="button" data-carrier="vodafone" aria-pressed="false">فودافون</button>
+        <button type="button" data-carrier="orange" aria-pressed="false">أورنج</button>
+        <button type="button" data-carrier="etisalat" aria-pressed="false">اتصالات</button>
+        <button type="button" data-carrier="we" aria-pressed="false">وي</button>
+      </div>
+
+      <form class="ask" id="filters" autocomplete="off">
+        <div class="field">
+          <label for="f-price">أقصى سعر بالجنيه</label>
+          <input id="f-price" type="number" inputmode="numeric" min="0" step="50" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="f-gb">أقل جيجا</label>
+          <input id="f-gb" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="f-type">النوع</label>
+          <select id="f-type">
+            <option value="all">كل الأنواع</option>
+            <option value="prepaid">مدفوعة مقدماً</option>
+            <option value="control">كنترول</option>
+            <option value="postpaid">فاتورة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-sort">الترتيب</label>
+          <select id="f-sort">
+            <option value="price">الأرخص أولاً</option>
+            <option value="gb">أكبر جيجا</option>
+            <option value="minutes">أكبر دقايق</option>
+          </select>
+        </div>
+      </form>
     </div>
 
-    <form class="ask" id="filters" autocomplete="off">
-      <div class="field">
-        <label for="f-price">أقصى سعر بالجنيه</label>
-        <input id="f-price" type="number" inputmode="numeric" min="0" step="50" placeholder="0">
-      </div>
-      <div class="field">
-        <label for="f-gb">أقل جيجا</label>
-        <input id="f-gb" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
-      </div>
-      <div class="field">
-        <label for="f-type">النوع</label>
-        <select id="f-type">
-          <option value="all">كل الأنواع</option>
-          <option value="prepaid">مدفوعة مقدماً</option>
-          <option value="control">كنترول</option>
-          <option value="postpaid">فاتورة</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-sort">الترتيب</label>
-        <select id="f-sort">
-          <option value="price">الأرخص أولاً</option>
-          <option value="gb">أكبر جيجا</option>
-          <option value="minutes">أكبر دقايق</option>
-        </select>
-      </div>
-    </form>
+    <div class="col-w">
+      <p class="listhead"><span id="count">—</span><span class="listhead-note">الأسعار بالجنيه، في الشهر</span></p>
+      <ul class="plist" id="rows"></ul>
+      <p class="count" id="approx-note"></p>
+    </div>
   </div>
+</main>
 
-  <div class="col-w">
-    <p class="listhead"><span id="count">—</span><span class="listhead-note">الأسعار بالجنيه، في الشهر</span></p>
-    <ul class="plist" id="rows"></ul>
-    <p class="count" id="approx-note"></p>
+<footer class="ftr">
+  <div class="wrap foot-in">
+    <div class="foot-row">
+      <span class="foot-name">باقتك</span>
+      <a class="gh" href="https://github.com/mohamedshokr1" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><use href="#i-gh"/></svg></a>
+    </div>
+    <div class="copy" dir="ltr">© 2026 Mohamed Shokr. All rights reserved.</div>
   </div>
-</div>
-
-<footer class="foot">
-  <div class="foot-top">
-    <span class="foot-name">باقتك</span>
-    <span class="foot-mid">الأسعار محدّثة <b id="updated">—</b> · صفحة ٠٢</span>
-    <a class="foot-gh" href="https://github.com/mohamedshokr1" target="_blank" rel="noopener">github.com/mohamedshokr1</a>
-  </div>
-  <p class="foot-copy">© 2026 Mohamed Shokr. All rights reserved.</p>
 </footer>
 
+<script src="/js/school.js" defer></script>
 <script src="/data.js"></script>
-<script src="/a/plans-page.js"></script>
+<script src="/plans-page.js"></script>
 </body>
 </html>
