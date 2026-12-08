@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://baqtek.fkdc60.workers.dev/a"><img src="docs/desktop.png" alt="Baqtek on desktop" width="640"></a>
+  <a href="https://baqtek.fkdc60.workers.dev/a"><img src="docs/desktop.jpg" alt="Baqtek on desktop" width="640"></a>
   &nbsp;&nbsp;
   <a href="https://baqtek.fkdc60.workers.dev/a"><img src="docs/mobile.png" alt="Baqtek on mobile" width="188"></a>
 </p>
